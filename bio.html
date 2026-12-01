@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EVT AI - Bio Generator</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;
+ font-family:Arial,sans-serif;
+ background:#101426;color:white;
+}
+.container{
+ max-width:500px;margin:30px auto;
+ background:#1b2340;padding:22px;
+ border-radius:18px;
+}
+h2{text-align:center;color:#00e5ff}
+p{text-align:center;color:#aaa}
+input,select,button,textarea{
+ width:100%;padding:14px;margin:9px 0;
+ border:0;border-radius:10px;font-size:16px;
+}
+button{
+ background:#00d9ff;color:#101426;
+ font-weight:bold;cursor:pointer;
+}
+textarea{height:130px;background:#101426;color:white}
+.back{color:#00e5ff;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="container">
+<a class="back" href="tools.html">← Back</a>
+<h2>✨ EVT AI Bio Generator</h2>
+<p>ကိုယ်ပိုင် Bio လှလှလေး ဖန်တီးလိုက်ပါ</p>
+
+<input id="name" placeholder="သင့်နာမည်ထည့်ပါ">
+
+<select id="style">
+<option value="cool">😎 Cool Style</option>
+<option value="love">❤️ Love Style</option>
+<option value="sad">🥀 Sad Style</option>
+<option value="simple">✨ Simple Style</option>
+</select>
+
+<button onclick="generateBio()">Generate Bio</button>
+
+<textarea id="result" placeholder="သင့် Bio ဒီမှာပေါ်လာပါမယ်" readonly></textarea>
+
+<button onclick="copyBio()">📋 Copy Bio</button>
+</div>
+
+<script>
+function generateBio(){
+ let name=document.getElementById("name").value.trim();
+ let style=document.getElementById("style").value;
+ if(!name){
+  alert("နာမည်အရင်ထည့်ပေးပါ");
+  return;
+ }
+ let bios={
+  cool:[
+   "😎 "+name+" | Born to be different 🔥",
+   "👑 "+name+" | Silent but powerful ⚡",
+   "🖤 "+name+" | My life, my rules."
+  ],
+  love:[
+   "❤️ "+name+" | Love makes life beautiful",
+   "🌹 "+name+" | Heart full of love",
+   "💕 "+name+" | Choose love every day"
+  ],
+  sad:[
+   "🥀 "+name+" | Smiling outside, hurting inside",
+   "🖤 "+name+" | Some feelings stay silent",
+   "🌧️ "+name+" | Not everything is okay"
+  ],
+  simple:[
+   "✨ "+name+" | Just be yourself",
+   "🌿 "+name+" | Enjoy every moment",
+   "😊 "+name+" | Simple life, happy heart"
+  ]
+ };
+ let list=bios[style];
+ let random=list[Math.floor(Math.random()*list.length)];
+ document.getElementById("result").value=random;
+}
+function copyBio(){
+ let result=document.getElementById("result");
+ if(!result.value){
+  alert("အရင်ဆုံး Bio ဖန်တီးပါ");
+  return;
+ }
+ result.select();
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(result.value)
+   .then(()=>alert("Copy လုပ်ပြီးပါပြီ"))
+   .catch(()=>alert("စာသားကိုဖိထားပြီး Copy လုပ်ပါ"));
+ }else{
+  document.execCommand("copy");
+  alert("Copy လုပ်ပြီးပါပြီ");
+ }
+}
+</script>
+</body>
+</html>

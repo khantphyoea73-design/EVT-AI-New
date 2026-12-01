@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EVT AI Assistant</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#0d0b19;color:white;
+ font-family:Arial,sans-serif;padding:15px;
+}
+.container{
+ max-width:500px;margin:auto;
+ background:#201b35;border:1px solid #40345f;
+ border-radius:16px;padding:18px;
+}
+h2{text-align:center;color:#ae8aff}
+.back{color:#ae8aff;text-decoration:none}
+#chat{
+ height:380px;overflow-y:auto;
+ background:#0d0b19;padding:12px;
+ border-radius:12px;margin:15px 0;
+}
+.msg{
+ padding:11px;margin:8px 0;
+ border-radius:10px;max-width:90%;
+ overflow-wrap:anywhere;
+}
+.user{background:#6741b9;margin-left:auto}
+.bot{background:#30284b}
+.inputbox{display:flex;gap:7px}
+input{
+ min-width:0;flex:1;padding:13px;
+ border:0;border-radius:9px;
+}
+button{
+ padding:12px;border:0;border-radius:9px;
+ background:#8154eb;color:white;font-weight:bold;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<a class="back" href="tools.html">← Back</a>
+<h2>🤖 EVT AI Assistant</h2>
+<div id="chat">
+ <div class="msg bot">မင်္ဂလာပါ။ EVT AI Assistant မှ ကြိုဆိုပါတယ်။ 😊</div>
+</div>
+<div class="inputbox">
+ <input id="message" placeholder="စာရေးထည့်ပါ...">
+ <button onclick="sendMessage()">Send</button>
+</div>
+</div>
+
+<script>
+function sendMessage(){
+ let input=document.getElementById("message");
+ let text=input.value.trim();
+ if(!text)return;
+
+ let chat=document.getElementById("chat");
+
+ let user=document.createElement("div");
+ user.className="msg user";
+ user.textContent=text;
+ chat.appendChild(user);
+
+ let bot=document.createElement("div");
+ bot.className="msg bot";
+
+ let lower=text.toLowerCase();
+ let answer="ကျေးဇူးပြု၍ မေးခွန်းကို နည်းနည်းရှင်းပြပေးပါ။ 😊";
+
+ if(lower.includes("မင်္ဂလာ") || lower.includes("hello") || lower.includes("hi")){
+  answer="မင်္ဂလာပါဗျာ။ EVT AI မှ ကြိုဆိုပါတယ်။ ဘာကူညီပေးရမလဲ။ 😊";
+ }else if(lower.includes("နေကောင်း") || lower.includes("how are you")){
+  answer="ကျေးဇူးပါဗျာ။ သင်နဲ့ စကားပြောဖို့ အဆင်သင့်ပါပဲ။ ❤️";
+ }else if(lower.includes("နာမည်") || lower.includes("your name")){
+  answer="ကျွန်တော့်နာမည်က EVT AI Assistant ပါ။ 🤖";
+ }else if(lower.includes("ကျေးဇူး") || lower.includes("thank")){
+  answer="ရပါတယ်ဗျာ။ EVT AI ကို အားပေးတဲ့အတွက် ကျေးဇူးတင်ပါတယ်။ ❤️";
+ }else if(lower.includes("ဘိုင်") || lower.includes("bye")){
+  answer="နောက်မှ ပြန်တွေ့မယ်နော်။ 👋";
+ }
+
+ bot.textContent=answer;
+ chat.appendChild(bot);
+ chat.scrollTop=chat.scrollHeight;
+ input.value="";
+}
+document.getElementById("message").addEventListener("keydown",function(e){
+ if(e.key==="Enter")sendMessage();
+});
+</script>
+</body>
+</html>

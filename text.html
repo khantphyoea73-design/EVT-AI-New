@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EVT AI Text Formatter</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;
+ font-family:Arial,sans-serif;
+ background:#0d0b19;color:white;
+}
+.container{
+ max-width:500px;margin:30px auto;
+ background:#201b35;padding:22px;
+ border:1px solid #40345f;
+ border-radius:16px;
+}
+h2{text-align:center;color:#ae8aff}
+textarea{
+ width:100%;height:150px;padding:14px;
+ border:0;border-radius:10px;
+ background:#0d0b19;color:white;
+ font-size:16px;resize:vertical;
+}
+button{
+ width:100%;padding:13px;margin-top:10px;
+ border:0;border-radius:9px;
+ background:#8154eb;color:white;
+ font-size:15px;font-weight:bold;
+}
+.back{color:#ae8aff;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="container">
+<a class="back" href="tools.html">← Back</a>
+<h2>📝 EVT AI Text Formatter</h2>
+<p>စာသားတွေကို အလွယ်တကူ ပြင်ဆင်ပါ</p>
+
+<textarea id="input" placeholder="စာသားထည့်ပါ..."></textarea>
+
+<button onclick="changeCase('upper')">UPPERCASE</button>
+<button onclick="changeCase('lower')">lowercase</button>
+<button onclick="changeCase('title')">Title Case</button>
+<button onclick="changeCase('reverse')">Reverse Text</button>
+<button onclick="changeCase('clear')">Clear</button>
+
+<textarea id="output" placeholder="ရလဒ် ဒီမှာပေါ်ပါမယ်" readonly></textarea>
+
+<button onclick="copyText()">📋 Copy Result</button>
+</div>
+
+<script>
+function changeCase(type){
+ let input=document.getElementById("input").value;
+ let result="";
+
+ if(type==="upper") result=input.toUpperCase();
+ if(type==="lower") result=input.toLowerCase();
+ if(type==="title"){
+  result=input.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+ }
+ if(type==="reverse"){
+  result=Array.from(input).reverse().join("");
+ }
+ if(type==="clear"){
+  document.getElementById("input").value="";
+  document.getElementById("output").value="";
+  return;
+ }
+
+ document.getElementById("output").value=result;
+}
+
+function copyText(){
+ let output=document.getElementById("output");
+ if(!output.value){
+  alert("အရင်ဆုံး စာသားပြင်ဆင်ပါ");
+  return;
+ }
+ output.select();
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(output.value)
+   .then(()=>alert("Copy လုပ်ပြီးပါပြီ"))
+   .catch(()=>alert("စာသားကိုဖိထားပြီး Copy လုပ်ပါ"));
+ }else{
+  document.execCommand("copy");
+  alert("Copy လုပ်ပြီးပါပြီ");
+ }
+}
+</script>
+</body>
+</html>

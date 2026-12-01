@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EVT Caption Generator</title>
+<style>
+body {
+  margin: 0;
+  padding: 25px;
+  font-family: sans-serif;
+  background: #100d20;
+  color: white;
+}
+.container {
+  max-width: 450px;
+  margin: 40px auto;
+  background: #201a38;
+  padding: 25px;
+  border-radius: 20px;
+}
+h1 { color: #b99aff; text-align: center; }
+p { color: #c9c1df; text-align: center; }
+select, button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 15px;
+  border: 0;
+  border-radius: 10px;
+  font-size: 16px;
+}
+select { background: #332b50; color: white; }
+button {
+  background: #8755ed;
+  color: white;
+  font-weight: bold;
+}
+#result {
+  background: #332b50;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 20px;
+  min-height: 60px;
+  line-height: 1.8;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>EVT AI</h1>
+  <p>Myanmar Caption Generator</p>
+
+  <select id="type">
+    <option value="cool">Cool Caption</option>
+    <option value="love">Love Caption</option>
+    <option value="sad">Sad Caption</option>
+  </select>
+
+  <button onclick="generate()">Generate Caption</button>
+
+  <div id="result">
+    ဒီမှာ Caption ပေါ်လာပါမယ်။
+  </div>
+
+  <button onclick="copyText()">Copy Caption</button>
+</div>
+
+<script>
+const captions = {
+ cool: [
+  "တိတ်ဆိတ်နေတာ အရှုံးပေးတာမဟုတ်ဘူး။",
+  "ကိုယ့်လမ်းကိုယ်လျှောက်တယ်။",
+  "အပြောထက် အလုပ်နဲ့သက်သေပြမယ်။"
+ ],
+ love: [
+  "မင်းရှိနေရင် အရာအားလုံးပြည့်စုံတယ်။",
+  "အချစ်ဆိုတာ မင်းနဲ့မှ အဓိပ္ပာယ်ရှိတယ်။",
+  "နေ့တိုင်း မင်းကိုပဲ ရွေးချယ်မယ်။"
+ ],
+ sad: [
+  "ပြုံးနေပေမဲ့ ရင်ထဲမှာတော့ မိုးရွာနေတယ်။",
+  "တချို့အရာတွေက မေ့ဖို့ခက်တယ်။",
+  "တိတ်ဆိတ်ခြင်းမှာလည်း အကြောင်းပြချက်ရှိတယ်။"
+ ]
+};
+
+function generate() {
+ const type = document.getElementById("type").value;
+ const list = captions[type];
+ const text = list[Math.floor(Math.random()*list.length)];
+ document.getElementById("result").innerText = text;
+}
+
+function copyText() {
+ const text = document.getElementById("result").innerText;
+ if (navigator.clipboard && window.isSecureContext) {
+  navigator.clipboard.writeText(text).then(
+   () => alert("Copied!")
+  );
+ } else {
+  const area = document.createElement("textarea");
+  area.value = text;
+  document.body.appendChild(area);
+  area.select();
+  document.execCommand("copy");
+  area.remove();
+  alert("Copied!");
+ }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EVT AI Name Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ padding:20px;
+ background:#0d0b19;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+.container{
+ max-width:450px;
+ margin:35px auto;
+ padding:24px;
+ background:#201a35;
+ border:1px solid #49366d;
+ border-radius:20px;
+}
+h1{
+ text-align:center;
+ color:#b99aff;
+}
+p{text-align:center;color:#aaa}
+input,select,button{
+ width:100%;
+ padding:14px;
+ margin-top:14px;
+ border:0;
+ border-radius:10px;
+ font-size:16px;
+}
+input,select{
+ background:#352b50;
+ color:white;
+}
+button{
+ background:#8957ed;
+ color:white;
+ font-weight:bold;
+}
+#result{
+ margin-top:20px;
+ padding:20px;
+ background:#352b50;
+ border-radius:12px;
+ text-align:center;
+ min-height:65px;
+ overflow-wrap:anywhere;
+}
+.item{
+ padding:12px;
+ margin:9px 0;
+ background:#49366d;
+ border-radius:10px;
+ font-size:20px;
+}
+.back{
+ display:block;
+ text-align:center;
+ margin-top:22px;
+ color:#c4a7ff;
+ text-decoration:none;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>✨ EVT AI</h1>
+<p>NAME STYLE GENERATOR</p>
+
+<input id="username"
+placeholder="Enter Your Name">
+
+<select id="style">
+<option value="cool">Cool Style 😎</option>
+<option value="love">Love Style ❤️</option>
+<option value="crown">King Style 👑</option>
+<option value="star">Star Style ⭐</option>
+<option value="dark">Dark Style 🖤</option>
+</select>
+
+<button onclick="generate()">
+Generate Name
+</button>
+
+<div id="result">
+Your Name Will Appear Here
+</div>
+
+<button onclick="copyName()">
+📋 Copy Name
+</button>
+
+<a class="back" href="tools.html">
+← Back to EVT AI Tools
+</a>
+
+</div>
+
+<script>
+function generate(){
+ const name=document.getElementById("username").value.trim();
+ const style=document.getElementById("style").value;
+ const result=document.getElementById("result");
+
+ if(!name){
+  result.innerText="Please Enter Your Name!";
+  return;
+ }
+
+ const styles={
+  cool:["꧁༒"+name+"༒꧂","『"+name+"』","亗 "+name+" 亗"],
+  love:["♡ "+name+" ♡","ꨄ︎ "+name+" ꨄ︎","♥ "+name+" ♥"],
+  crown:["👑 "+name+" 👑","♛ "+name+" ♛","꧁👑"+name+"👑꧂"],
+  star:["★ "+name+" ★","✦ "+name+" ✦","✨ "+name+" ✨"],
+  dark:["☠ "+name+" ☠","༒ "+name+" ༒","♠ "+name+" ♠"]
+ };
+
+ result.innerHTML="";
+ styles[style].forEach(item=>{
+  const div=document.createElement("div");
+  div.className="item";
+  div.textContent=item;
+  result.appendChild(div);
+ });
+}
+
+function copyName(){
+ const result=document.getElementById("result");
+ const text=result.innerText;
+ if(!text || text==="Your Name Will Appear Here"){
+  alert("Generate Name First!");
+  return;
+ }
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(text).then(
+   ()=>alert("Copied Successfully!")
+  );
+ }else{
+  const area=document.createElement("textarea");
+  area.value=text;
+  document.body.appendChild(area);
+  area.select();
+  document.execCommand("copy");
+  area.remove();
+  alert("Copied Successfully!");
+ }
+}
+</script>
+
+</body>
+</html>

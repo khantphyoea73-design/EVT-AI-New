@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EVT AI Translator</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;
+ background:#0d0b19;color:white;
+ font-family:Arial,sans-serif;
+}
+.container{
+ max-width:450px;margin:35px auto;
+ background:#201a35;padding:24px;
+ border-radius:20px;
+ border:1px solid #49366d;
+}
+h1{text-align:center;color:#b99aff}
+p{text-align:center;color:#aaa}
+select,textarea,button{
+ width:100%;padding:14px;
+ margin-top:14px;border:0;
+ border-radius:10px;font-size:16px;
+}
+select,textarea{
+ background:#352b50;color:white;
+}
+textarea{height:130px;resize:vertical}
+button{
+ background:#8957ed;color:white;
+ font-weight:bold;
+}
+#result{
+ background:#352b50;padding:18px;
+ margin-top:20px;border-radius:10px;
+ min-height:70px;line-height:1.7;
+ overflow-wrap:anywhere;
+}
+.back{
+ display:block;text-align:center;
+ color:#c4a7ff;margin-top:20px;
+ text-decoration:none;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1> EVT AI</h1>
+<p>MYANMAR - ENGLISH TRANSLATOR</p>
+
+<select id="direction">
+<option value="my-en">Myanmar  English</option>
+<option value="en-my">English  Myanmar</option>
+</select>
+
+<textarea id="input"
+placeholder="Enter your text here..."></textarea>
+
+<button onclick="translateText()">
+Translate Now
+</button>
+
+<div id="result">
+Translation will appear here.
+</div>
+
+<button onclick="copyResult()"> Copy</button>
+<button onclick="clearText()">Clear</button>
+
+<a href="tools.html" class="back">
+ Back to Dashboard
+</a>
+
+</div>
+
+<script>
+const myToEn = {
+ "မင်္ဂလာပါ":"Hello",
+ "ကျေးဇူးတင်ပါတယ်":"Thank you",
+ "နေကောင်းလား":"How are you?",
+ "ကျွန်တော်နေကောင်းပါတယ်":"I am fine",
+ "ချစ်တယ်":"I love you",
+ "အရမ်းလှတယ်":"Very beautiful",
+ "ဘယ်သွားမလဲ":"Where are you going?",
+ "ဘာလုပ်နေလဲ":"What are you doing?",
+ "ကောင်းသောနေ့လေးဖြစ်ပါစေ":"Have a nice day",
+ "မင်္ဂလာညချမ်းပါ":"Good evening"
+};
+
+const enToMy = {
+ "hello":"မင်္ဂလာပါ",
+ "thank you":"ကျေးဇူးတင်ပါတယ်",
+ "how are you?":"နေကောင်းလား",
+ "i am fine":"ကျွန်တော်နေကောင်းပါတယ်",
+ "i love you":"ချစ်တယ်",
+ "very beautiful":"အရမ်းလှတယ်",
+ "where are you going?":"ဘယ်သွားမလဲ",
+ "what are you doing?":"ဘာလုပ်နေလဲ",
+ "have a nice day":"ကောင်းသောနေ့လေးဖြစ်ပါစေ",
+ "good evening":"မင်္ဂလာညချမ်းပါ"
+};
+
+function translateText(){
+ const input=document.getElementById("input")
+ .value.trim();
+ const direction=document.getElementById("direction").value;
+ const result=document.getElementById("result");
+
+ if(!input){
+  result.innerText="Please enter text!";
+  return;
+ }
+
+ const dictionary=direction==="my-en"
+ ? myToEn : enToMy;
+
+ const key=direction==="my-en"
+ ? input : input.toLowerCase();
+
+ result.innerText=dictionary[key]
+ ? dictionary[key]
+ : "ဒီစာသားကို လက်ရှိ Offline Dictionary မှာ မတွေ့သေးပါ။ AI Translation API ကို နောက်အဆင့်မှာ ချိတ်ဆက်ပါမယ်။";
+}
+
+function copyResult(){
+ const text=document.getElementById("result").innerText;
+ if(!text || text==="Translation will appear here."){
+  alert("Translate first!");
+  return;
+ }
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(text).then(
+   ()=>alert("Copied!")
+  );
+ }else{
+  const area=document.createElement("textarea");
+  area.value=text;
+  document.body.appendChild(area);
+  area.select();
+  document.execCommand("copy");
+  area.remove();
+  alert("Copied!");
+ }
+}
+
+function clearText(){
+ document.getElementById("input").value="";
+ document.getElementById("result").innerText=
+ "Translation will appear here.";
+}
+</script>
+</body>
+</html>
