@@ -4,119 +4,128 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EVT AI Tools</title>
+<title>EVT AI</title>
 <style>
-* {box-sizing:border-box}
-body {
+*{box-sizing:border-box}
+body{
  margin:0;
- padding:20px;
  font-family:Arial,sans-serif;
- background:#0d0b19;
+ background:#090817;
  color:white;
+ padding:22px 16px;
 }
-header {
- text-align:center;
- padding:25px 5px;
+header{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ margin:10px 0 30px;
 }
-.logo {
- font-size:34px;
- font-weight:bold;
- color:#ae8aff;
+.logo{
+ width:52px;height:52px;
+ border-radius:16px;
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,#8b5cf6,#3b82f6);
+ font-size:23px;font-weight:bold;
+ box-shadow:0 0 25px #7545ff66;
 }
-header p {color:#aaa}
-h2 {font-size:19px}
-.tools {
+h1{font-size:25px;margin:0}
+small{color:#a99bcf}
+.hero{
+ padding:25px 20px;
+ border-radius:23px;
+ background:linear-gradient(135deg,#24144d,#171b40);
+ border:1px solid #51418a;
+ margin-bottom:25px;
+}
+.hero h2{font-size:25px;margin:0 0 10px}
+.hero p{color:#c6bde3;line-height:1.6}
+.section{font-size:18px;margin:25px 0 15px}
+.grid{
  display:grid;
  grid-template-columns:1fr 1fr;
- gap:14px;
+ gap:13px;
 }
-.card {
- background:#201b35;
- border:1px solid #40345f;
- border-radius:16px;
- padding:20px 12px;
- text-align:center;
-}
-.card .icon {font-size:32px}
-.card h3 {font-size:15px}
-.card p {font-size:12px;color:#aaa}
-a {
+.tool{
  text-decoration:none;
  color:white;
+ background:#17152b;
+ border:1px solid #30294e;
+ border-radius:18px;
+ padding:18px 14px;
+ min-height:125px;
+ transition:.2s;
 }
-.open {
- display:inline-block;
- background:#8154eb;
- padding:9px 16px;
- border-radius:9px;
- font-size:13px;
- margin-top:8px;
-}
-footer {
+.tool:active{background:#30205a}
+.emoji{font-size:27px}
+.tool h3{font-size:16px;margin:12px 0 6px}
+.tool p{font-size:12px;color:#aaa1c5;margin:0}
+footer{
  text-align:center;
- color:#888;
+ color:#82799e;
  font-size:12px;
- margin-top:35px;
+ margin:35px 0 10px;
 }
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo">EVT AI</div>
- <p>Your Personal AI Tools Platform</p>
+ <div class="logo">EVT</div>
+ <div>
+  <h1>EVT AI</h1>
+  <small>Your Smart AI Assistant</small>
+ </div>
 </header>
 
-<h2> Our Online Tools</h2>
-
-<div class="tools">
-
-<div class="card">
- <div class="icon"></div>
- <h3>Caption Generator</h3>
- <p>မြန်မာ Caption ဖန်တီးပါ</p>
- <a class="open" href="caption.html">Open Tool</a>
+<div class="hero">
+ <h2>မင်္ဂလာပါ 👋</h2>
+ <p>EVT AI မှ ကြိုဆိုပါတယ်။ သင့်အတွက်
+ အသုံးဝင်တဲ့ AI Tools များကို တစ်နေရာတည်းမှာ
+ အသုံးပြုနိုင်ပါပြီ။</p>
 </div>
 
-<div class="card">
- <div class="icon"></div>
- <h3>Translator</h3>
- <p>ဘာသာပြန် Tool</p>
- <span class="open">Open Tool</span>
-</div>
+<h2 class="section">✨ AI Tools</h2>
 
-<div class="card">
- <div class="icon"></div>
- <h3>Name Style</h3>
- <p>နာမည်အလှဆင်ပါ</p>
- <span class="open">Open Tool</span>
-</div>
+<div class="grid">
+ <a class="tool" href="assistant.html">
+  <div class="emoji">🤖</div>
+  <h3>AI Assistant</h3>
+  <p>AI အကူအညီရယူရန်</p>
+ </a>
 
-<div class="card">
- <div class="icon"></div>
- <h3>Bio Generator</h3>
- <p>Bio စာသားဖန်တီးပါ</p>
- <span class="open">Open Tool</span>
-</div>
+ <a class="tool" href="translator.html">
+  <div class="emoji">🌐</div>
+  <h3>Translator</h3>
+  <p>ဘာသာပြန်ရန်</p>
+ </a>
 
-<div class="card">
- <div class="icon"></div>
- <h3>Text Formatter</h3>
- <p>စာသားပြင်ဆင်ပါ</p>
- <span class="open">Open Tool</span>
-</div>
+ <a class="tool" href="caption.html">
+  <div class="emoji">✍️</div>
+  <h3>AI Caption</h3>
+  <p>စာသားလှလှရေးရန်</p>
+ </a>
 
-<div class="card">
- <div class="icon"></div>
- <h3>AI Assistant</h3>
- <p>AI အကူအညီ</p>
- <span class="open">Open Tool</span>
-</div>
+ <a class="tool" href="text.html">
+  <div class="emoji">📝</div>
+  <h3>Text Writer</h3>
+  <p>စာရေးသားရန်</p>
+ </a>
 
+ <a class="tool" href="name.html">
+  <div class="emoji">💎</div>
+  <h3>Name Style</h3>
+  <p>နာမည်အလှဆင်ရန်</p>
+ </a>
+
+ <a class="tool" href="bio.html">
+  <div class="emoji">🌟</div>
+  <h3>Bio Maker</h3>
+  <p>Profile Bio ပြုလုပ်ရန်</p>
+ </a>
 </div>
 
 <footer>
-  2026 EVT AI. All Rights Reserved.
+© 2026 EVT AI • Created by EVT
 </footer>
 
 </body>
