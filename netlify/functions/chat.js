@@ -1,19 +1,19 @@
 
 exports.handler = async (event) => {
+  const reply = (statusCode, data) => ({
+    statusCode,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  });
+
   if (event.httpMethod !== "POST") {
-    return {
-      statusCode: 405,
-      body: JSON.stringify({ error: "POST only" })
-    };
+    return reply(405, { error: "POST only" });
   }
 
   const apiKey = process.env.OPENROUTER_API_KEY;
 
   if (!apiKey) {
-    return {
-      statusCode: 500,
-      body: JSON.stringify({ error: "API key not found" })
-    };
+    return reply(500, { error: "API key not found in Netlify" });
   }
 
   try {
@@ -21,10 +21,7 @@ exports.handler = async (event) => {
     const messages = body.messages;
 
     if (!Array.isArray(messages) || messages.length === 0) {
-      return {
-        statusCode: 400,
-        body: JSON.stringify({ error: "Message is required" })
-      };
+      return reply(400, { error: "Message is required" });
     }
 
     const safeMessages = messages.slice(-20).map((m) => ({
@@ -43,10 +40,11 @@ exports.handler = async (event) => {
         },
         body: JSON.stringify({
           model: "openrouter/free",
+          max_tokens: 600,
           messages: [
             {
               role: "system",
-             content: "သင်သည် EVT AI ဖြစ်သည်။ အသုံးပြုသူကို မြန်မာဘာသာဖြင့် ယဉ်ကျေးဖော်ရွေစွာ ဖြေကြားပါ။ အသုံးပြုသူက အင်္ဂလိပ်လို မေးမှသာ အင်္ဂလိပ်လို ဖြေပါ။ အဖြေများကို ရှင်းလင်းလွယ်ကူစွာ ပေးပါ။"
+              content: "သင်သည် EVT AI ဖြစ်သည်။ အသုံးပြုသူကို မြန်မာဘာသာဖြင့် ယဉ်ကျေးဖော်ရွေစွာ ဖြေကြားပါ။ အသုံးပြုသူက အင်္ဂလိပ်လို မေးမှသာ အင်္ဂလိပ်လို ဖြေပါ။ အဖြေများကို ရှင်းလင်းလွယ်ကူစွာ ပေးပါ။"
             },
             ...safeMessages
           ]
@@ -54,28 +52,58 @@ exports.handler = async (event) => {
       }
     );
 
-    const data = await response.json();
+    const raw = await response.text();
+    let data;
 
-    if (!response.ok) {
-      return {
-        statusCode: response.status,
-        body: JSON.stringify({
-          error: data.error?.message || "AI request failed"
-        })
-      };
+    try {
+      data = JSON.parse(raw);
+    } catch {
+      return reply(502, {
+        error: "OpenRouter မှ မှန်ကန်သော JSON အဖြေ မရရှိပါ။"
+      });
     }
 
-    return {
-      statusCode: 200,
-      body: JSON.stringify({
-        reply: data.choices?.[0]?.message?.content || "No reply"
-      })
-    };
+    if (!response.ok) {
+      return reply(502, {
+        error: data.error?.message || "OpenRouter request failed",
+        code: data.error?.code || response.status
+      });
+    }
+
+    if (data.error) {
+      return reply(502, {
+        error: data.error.message || "AI generation failed"
+      });
+    }
+
+    const choice = data.choices?.[0];
+
+    if (!choice || choice.finish_reason === "error") {
+      return reply(502, {
+        error: choice?.error?.message || "AI အဖြေထုတ်မပေးနိုင်သေးပါ။ ထပ်စမ်းကြည့်ပါ။"
+      });
+    }
+
+    let answer = choice.message?.content;
+
+    if (Array.isArray(answer)) {
+      answer = answer
+        .filter(item => item.type === "text")
+        .map(item => item.text)
+        .join("\n");
+    }
+
+    if (typeof answer !== "string" || !answer.trim()) {
+      return reply(502, {
+        error: "AI က အဖြေဗလာ ပြန်ပေးနေပါတယ်။ ထပ်မေးကြည့်ပါ။"
+      });
+    }
+
+    return reply(200, { reply: answer.trim() });
 
   } catch (error) {
-    return {
-      statusCode: 500,
-      body: JSON.stringify({ error: "Server error" })
-    };
+    return reply(500, {
+      error: "Server error: " + error.message
+    });
   }
 };
