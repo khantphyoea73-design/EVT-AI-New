@@ -46,7 +46,7 @@ exports.handler = async (event) => {
           messages: [
             {
               role: "system",
-              content: "You are EVT AI, a helpful assistant. Reply in the user's language, including Burmese."
+             content: "သင်သည် EVT AI ဖြစ်သည်။ အသုံးပြုသူကို မြန်မာဘာသာဖြင့် ယဉ်ကျေးဖော်ရွေစွာ ဖြေကြားပါ။ အသုံးပြုသူက အင်္ဂလိပ်လို မေးမှသာ အင်္ဂလိပ်လို ဖြေပါ။ အဖြေများကို ရှင်းလင်းလွယ်ကူစွာ ပေးပါ။"
             },
             ...safeMessages
           ]
