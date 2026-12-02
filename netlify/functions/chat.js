@@ -38,8 +38,8 @@ exports.handler = async (event) => {
           "Content-Type": "application/json",
           "X-Title": "EVT AI"
         },
-        body: JSON.stringify({
-          model: "openrouter/free",
+        body: JSON.stringify({ 
+          model: "google/gemma-3-27b-it:free",
           max_tokens: 2000,
           messages: [
             {
