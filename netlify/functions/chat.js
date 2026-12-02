@@ -40,8 +40,7 @@ exports.handler = async (event) => {
         },
         body: JSON.stringify({ 
         model: "openrouter/free",
-          max_tokens: 2000,
-         reasoning: { effort: "low" },
+          max_tokens: 2000
           messages: [
             {
               role: "system",
