@@ -1,4 +1,4 @@
-
+ 
 exports.handler = async (event) => {
   const reply = (statusCode, data) => ({
     statusCode,
@@ -39,7 +39,7 @@ exports.handler = async (event) => {
           "X-Title": "EVT AI"
         },
         body: JSON.stringify({ 
-          model: "google/gemma-3-27b-it:free",
+        model: "openrouter/free",
           max_tokens: 2000,
           messages: [
             {
